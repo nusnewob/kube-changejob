@@ -214,10 +214,9 @@ ENVTEST_VERSION ?= $(shell v='$(call gomodver,sigs.k8s.io/controller-runtime)'; 
   [ -n "$$v" ] || { echo "Set ENVTEST_VERSION manually (controller-runtime replace has no tag)" >&2; exit 1; }; \
   printf '%s\n' "$$v")
 
-#ENVTEST_K8S_VERSION is the version of Kubernetes to use for setting up ENVTEST binaries (i.e. 1.31)
-ENVTEST_K8S_VERSION ?= $(shell v='$(call gomodver,k8s.io/api)'; \
-  [ -n "$$v" ] || { echo "Set ENVTEST_K8S_VERSION manually (k8s.io/api replace has no tag)" >&2; exit 1; }; \
-  printf '%s\n' "$$v" | sed -E 's/^v?[0-9]+\.([0-9]+).*/1.\1/')
+#ENVTEST_K8S_VERSION is the Kubernetes version for ENVTEST binaries.
+#Keep this on a version supported by setup-envtest; it can lag the Go modules.
+ENVTEST_K8S_VERSION ?= 1.37
 
 GOLANGCI_LINT_VERSION ?= latest
 GO_MODERNIZE_VERSION ?= latest
